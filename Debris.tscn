@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bcighdsktef7r"]
+
+[ext_resource type="Script" uid="uid://b5403krmts71k" path="res://Debris.gd" id="1_gk573"]
+[ext_resource type="Texture2D" uid="uid://qtojd5bngvyu" path="res://Assets/Debris.png" id="2_6mviq"]
+[ext_resource type="AudioStream" uid="uid://dssj47oxdw2pg" path="res://Assets/SFX/brick.wav" id="3_jqmk6"]
+
+[node name="Debris" type="Node2D" unique_id=293645087]
+script = ExtResource("1_gk573")
+
+[node name="Piece1" type="Sprite2D" parent="." unique_id=470454906]
+texture = ExtResource("2_6mviq")
+
+[node name="Piece2" type="Sprite2D" parent="." unique_id=1605260739]
+texture = ExtResource("2_6mviq")
+
+[node name="Piece3" type="Sprite2D" parent="." unique_id=697506378]
+texture = ExtResource("2_6mviq")
+
+[node name="Piece4" type="Sprite2D" parent="." unique_id=1463323847]
+texture = ExtResource("2_6mviq")
+
+[node name="Brick" type="AudioStreamPlayer" parent="." unique_id=2050462020]
+stream = ExtResource("3_jqmk6")
+autoplay = true

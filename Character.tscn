@@ -1,0 +1,252 @@
+[gd_scene format=3 uid="uid://c4miyrmvtrgf7"]
+
+[ext_resource type="Texture2D" uid="uid://d2myv784trsnn" path="res://Assets/Character/Small/Walking/4.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://d044swgohrcdn" path="res://Assets/Character/Small/Walking/1.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://wjs8ukd83cdr" path="res://Assets/Character/Small/Walking/2.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bhscc0kcge0eb" path="res://Assets/Character/Small/dead.png" id="3_8ac4a"]
+[ext_resource type="Texture2D" uid="uid://brb7i2pb2a7p0" path="res://Assets/Character/Small/Walking/3.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://d14ebk6kcdafv" path="res://Assets/Character/Small/jump.png" id="4_s2qdp"]
+[ext_resource type="Script" uid="uid://g7pcktshb6h0" path="res://Character.gd" id="5"]
+[ext_resource type="Texture2D" uid="uid://cvnc3wifmycle" path="res://Assets/Character/Small/skid.png" id="6_k64sq"]
+[ext_resource type="AudioStream" uid="uid://dhiiys4fgd2fe" path="res://Assets/SFX/jump.wav" id="7_5y20d"]
+[ext_resource type="AudioStream" uid="uid://tbuw8sqer5l2" path="res://Assets/SFX/death.wav" id="8_dc3go"]
+[ext_resource type="Texture2D" uid="uid://drgdrjl1qo3q7" path="res://Assets/Character/Big/Idle/2.png" id="9_s25ri"]
+[ext_resource type="Texture2D" uid="uid://mometn78xb56" path="res://Assets/Character/Big/Idle/1.png" id="10_pcyhl"]
+[ext_resource type="Texture2D" uid="uid://c4fiwyf40y65p" path="res://Assets/Character/Big/Jump.png" id="11_xxmno"]
+[ext_resource type="Texture2D" uid="uid://q4phoxylqw7f" path="res://Assets/Character/Big/Walking/1.png" id="12_lnycf"]
+[ext_resource type="Texture2D" uid="uid://cr2poi1t7o7mv" path="res://Assets/Character/Big/Walking/2.png" id="13_5d4os"]
+[ext_resource type="Texture2D" uid="uid://byq3q4oq0sm6h" path="res://Assets/Character/Big/Walking/3.png" id="14_ya4e6"]
+[ext_resource type="AudioStream" uid="uid://b2efbgv5mk1pb" path="res://Assets/SFX/powerup.wav" id="17_pcyhl"]
+[ext_resource type="AudioStream" uid="uid://fan7p7lnar0l" path="res://Assets/SFX/pipepowerdown.wav" id="18_xxmno"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(14, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riec2"]
+size = Vector2(14, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s25ri"]
+size = Vector2(16, 16)
+
+[sub_resource type="Animation" id="Animation_k64sq"]
+resource_name = "Death"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_8ac4a")]
+}
+
+[sub_resource type="Animation" id="4"]
+resource_name = "Idle"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2")]
+}
+
+[sub_resource type="Animation" id="Animation_snave"]
+resource_name = "Jump"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_s2qdp")]
+}
+
+[sub_resource type="Animation" id="2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3")]
+}
+
+[sub_resource type="Animation" id="Animation_cxyqo"]
+resource_name = "Skid"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_k64sq")]
+}
+
+[sub_resource type="Animation" id="3"]
+resource_name = "Walk"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("1")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s2qdp"]
+_data = {
+&"Death": SubResource("Animation_k64sq"),
+&"Idle": SubResource("4"),
+&"Jump": SubResource("Animation_snave"),
+&"RESET": SubResource("2"),
+&"Skid": SubResource("Animation_cxyqo"),
+&"Walk": SubResource("3")
+}
+
+[sub_resource type="Animation" id="Animation_oioww"]
+resource_name = "Idle"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("10_pcyhl"), ExtResource("9_s25ri")]
+}
+
+[sub_resource type="Animation" id="Animation_yomhn"]
+resource_name = "Jump"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("11_xxmno")]
+}
+
+[sub_resource type="Animation" id="Animation_qg34w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("9_s25ri")]
+}
+
+[sub_resource type="Animation" id="Animation_b3mln"]
+resource_name = "Walk"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("12_lnycf"), ExtResource("13_5d4os"), ExtResource("14_ya4e6")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h6woo"]
+_data = {
+&"Idle": SubResource("Animation_oioww"),
+&"Jump": SubResource("Animation_yomhn"),
+&"RESET": SubResource("Animation_qg34w"),
+&"Walk": SubResource("Animation_b3mln")
+}
+
+[node name="Mario" type="CharacterBody2D" unique_id=1508004749]
+script = ExtResource("5")
+
+[node name="SmallCollision" type="CollisionShape2D" parent="." unique_id=576333848]
+position = Vector2(8, 8)
+shape = SubResource("1")
+
+[node name="BigCollision" type="CollisionShape2D" parent="." unique_id=88569100]
+position = Vector2(8, 0)
+shape = SubResource("RectangleShape2D_riec2")
+
+[node name="PowerupArea" type="Area2D" parent="." unique_id=2060484839]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PowerupArea" unique_id=1012967884]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_s25ri")
+
+[node name="SmallSprite" type="Sprite2D" parent="." unique_id=678590620]
+position = Vector2(8, 8)
+texture = ExtResource("3")
+
+[node name="SmallSpritePlayer" type="AnimationPlayer" parent="SmallSprite" unique_id=472142291]
+libraries/ = SubResource("AnimationLibrary_s2qdp")
+
+[node name="BigSprite" type="Sprite2D" parent="." unique_id=1959435128]
+position = Vector2(8, 0)
+texture = ExtResource("9_s25ri")
+
+[node name="BigSpritePlayer" type="AnimationPlayer" parent="BigSprite" unique_id=1600637077]
+libraries/ = SubResource("AnimationLibrary_h6woo")
+autoplay = &"Idle"
+
+[node name="Jump" type="AudioStreamPlayer" parent="." unique_id=1979331866]
+stream = ExtResource("7_5y20d")
+
+[node name="DeathJingle" type="AudioStreamPlayer" parent="." unique_id=701588553]
+stream = ExtResource("8_dc3go")
+
+[node name="Powerup" type="AudioStreamPlayer" parent="." unique_id=1310731084]
+stream = ExtResource("17_pcyhl")
+
+[node name="Powerdown" type="AudioStreamPlayer" parent="." unique_id=148637348]
+stream = ExtResource("18_xxmno")

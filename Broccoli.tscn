@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://d88rywqttqhc"]
+
+[ext_resource type="Script" uid="uid://csq7nhckylr18" path="res://Mushroom.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://byag2u4sj1fac" path="res://Assets/Broccoli.png" id="2_lnt1q"]
+[ext_resource type="AudioStream" uid="uid://c2384xta3xj0t" path="res://Assets/SFX/item.wav" id="3_lnt1q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mushroom"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_collection"]
+size = Vector2(14, 14)
+
+[node name="Mushroom" type="CharacterBody2D" unique_id=340976295]
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1031822739]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_mushroom")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1357584106]
+position = Vector2(8, 8)
+texture = ExtResource("2_lnt1q")
+
+[node name="CollectionArea" type="Area2D" parent="." unique_id=1618324355]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectionArea" unique_id=343709655]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_collection")
+
+[node name="Mushroom" type="AudioStreamPlayer" parent="." unique_id=1475794478]
+stream = ExtResource("3_lnt1q")
+autoplay = true

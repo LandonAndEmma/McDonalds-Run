@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dyvtj3yex1b33"]
+
+[ext_resource type="Texture2D" uid="uid://bkb27u0cyc4nq" path="res://Assets/Plate.png" id="1_76ljj"]
+[ext_resource type="Texture2D" uid="uid://c5o0w2102i4ia" path="res://Assets/EmptyPlate.png" id="2_empty_plate"]
+[ext_resource type="AudioStream" uid="uid://dnm7kdbfgrjfw" path="res://Assets/Music/Complete.wav" id="4_qrvn0"]
+[ext_resource type="Script" uid="uid://c2paxy77pwjce" path="res://Plate.gd" id="PlateScript"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_76ljj"]
+size = Vector2(80, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58sou"]
+size = Vector2(20, 200)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1493595431]
+script = ExtResource("PlateScript")
+empty_plate_texture = ExtResource("2_empty_plate")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=468638861]
+texture = ExtResource("1_76ljj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=431289573]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_76ljj")
+
+[node name="Trigger" type="Area2D" parent="." unique_id=745815099]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=31141309]
+position = Vector2(0, -100)
+shape = SubResource("RectangleShape2D_58sou")
+
+[node name="Goal" type="AudioStreamPlayer" parent="." unique_id=1961898215]
+stream = ExtResource("4_qrvn0")

@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://dlaofmiphngjn"]
+
+[ext_resource type="PackedScene" uid="uid://d88rywqttqhc" path="res://Broccoli.tscn" id="2_v6tp3"]
+[ext_resource type="PackedScene" uid="uid://4ualy2iciu24" path="res://AppleSlice.tscn" id="3_mide5"]
+[ext_resource type="Script" uid="uid://cjhvqkfdhuqbv" path="res://HappyMeal.gd" id="4"]
+[ext_resource type="Texture2D" uid="uid://q87dvky844qa" path="res://Assets/HappyMeal/Normal.png" id="5_v6tp3"]
+[ext_resource type="Texture2D" uid="uid://yb0web7i5mwo" path="res://Assets/HappyMeal/Empty.png" id="6_mide5"]
+
+[sub_resource type="Animation" id="1"]
+resource_name = "Blink"
+length = 0.001
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_v6tp3")]
+}
+
+[sub_resource type="Animation" id="Animation_584my"]
+resource_name = "Empty"
+length = 0.001
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_mide5")]
+}
+
+[sub_resource type="Animation" id="Animation_2f7sd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_mide5")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_584my"]
+_data = {
+&"Blink": SubResource("1"),
+&"Empty": SubResource("Animation_584my"),
+&"RESET": SubResource("Animation_2f7sd")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_question"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(14, 1)
+
+[node name="QuestionBlock" type="StaticBody2D" unique_id=208035558]
+script = ExtResource("4")
+mushroom_scene = ExtResource("2_v6tp3")
+coin_scene = ExtResource("3_mide5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=246019909]
+position = Vector2(8, 8)
+texture = ExtResource("6_mide5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=638258880]
+libraries/ = SubResource("AnimationLibrary_584my")
+autoplay = &"Blink"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1611707352]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_question")
+
+[node name="Trigger" type="Area2D" parent="." unique_id=1598099660]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=1114995764]
+position = Vector2(8, 16.5)
+shape = SubResource("RectangleShape2D_trigger")

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://4ualy2iciu24"]
+
+[ext_resource type="Script" uid="uid://t6gadt4heu3h" path="res://Coin.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://b8ndpuuuwe16d" path="res://Assets/AppleSlice.png" id="2_ufda5"]
+[ext_resource type="AudioStream" uid="uid://c8wxs1sf1i3lx" path="res://Assets/SFX/coin.wav" id="6_2bqf1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_coin"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_collection"]
+size = Vector2(6, 6)
+
+[node name="Coin" type="CharacterBody2D" unique_id=1850599507]
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=88569100]
+position = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_coin")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1789342629]
+position = Vector2(4, 4)
+texture = ExtResource("2_ufda5")
+
+[node name="CollectionArea" type="Area2D" parent="." unique_id=1785407395]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectionArea" unique_id=2060484838]
+position = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_collection")
+
+[node name="Coin" type="AudioStreamPlayer" parent="." unique_id=328854004]
+stream = ExtResource("6_2bqf1")
+autoplay = true
